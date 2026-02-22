@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1">Colour Change on click (Toggle)</h1>
+    <p>This is a simple web page created as an example</p>
+    <button id="clickBtn">Red</button>
+
+    <h2 id="h2">Random Colour from an array</h2>
+    <button id="randomBtn">change to random colour</button>
+
+</body>
+<script>
+    let clickbtn = document.getElementById("clickBtn");
+    let isRed = false;
+    clickbtn.addEventListener("click", function() {
+        let h1 = document.getElementById("h1");
+        if (isRed) {
+            h1.style.color = "black";
+            clickbtn.textContent = "Red";
+            isRed = false;
+        } else {
+            h1.style.color = "red";
+            clickbtn.textContent = "Black";
+            isRed = true;
+        }
+    
+    
+    });
+
+    let randomBtn = document.getElementById("randomBtn");
+    let colors = ["blue", "green", "purple", "orange", "pink"];
+    randomBtn.addEventListener("click", function() {
+        let h2 = document.getElementById("h2");
+        let rand = Math.floor(Math.random() * colors.length);
+        console.log(rand);  
+        let randomColor = colors[rand];
+        h2.style.color = randomColor;
+    });
+
+
+</script>
+</html>

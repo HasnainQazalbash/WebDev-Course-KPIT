@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <style>
+        .box{
+            width: 200px;
+            height: 100px;
+            background-color: rgb(91, 168, 80);
+            margin: 40px;   
+        }
+        #box {
+            width: 500px;
+            height: 300px;
+            background-color: rgb(35, 59, 124);
+            margin: 40px;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="h1">Task1</h1>
+    <button id =changeHeadingBtn>Click to Change Heading</button>
+    
+    <p class="paragraph">this is a paragraph.this is a paragraph.this is a paragraph.this is a paragraph</p>
+    <p class="paragraph">this is another paragraph.this is another paragraph.this is another paragraph</p>
+    <p class="paragraph">this is the last paragraph.this is the last paragraph.this is the last paragraph</p>
+    <button id="changeParaColour">Click to change colour</button>
+    
+    <div class="box">This is a div
+        <button id="addActiveClass">Click to add active class</button>
+    </div>
+
+    <button id="showAlert">Click to see an alert</button>
+
+    <div id="box">
+        bring mouse to this div to change colour
+    </div>
+
+    <input id="input" type="text" placeholder="Type something...">
+    <p id="liveText">Live text will appear here</p>
+
+</body>
+<script>
+    //Task 1: Change the text of the heading when the button is clicked
+    let changeHeadingBtn = document.querySelector('#changeHeadingBtn');
+    changeHeadingBtn.addEventListener('click', function(){
+        let h1 = document.querySelector('#h1');
+        h1.textContent = 'JavaScript is powerful';
+    });
+
+    //Task 2: Change the colour of all paragraphs to blue when the button is clicked
+    let changeParaColour = document.querySelector('#changeParaColour')
+    changeParaColour.addEventListener('click', function() {
+        let paragraphs = document.querySelectorAll('.paragraph')
+        paragraphs.forEach(function(p) {
+            p.style.color='blue';
+        });
+    });
+
+    //Task 3: Add a class "active" to the div when the button is clicked
+    let addActiveClass = document.querySelector('#addActiveClass');
+    addActiveClass.addEventListener('click', function() {
+        let box = document.querySelector('.box');
+        box.classList.add('active')
+    });
+
+    //Task 4: Show an alert when the button is clicked
+    let showAlert = document.querySelector('#showAlert');
+    showAlert.addEventListener('click', function() {
+        alert('This is an alert');
+    })
+
+    //Task 5: Change the background colour of the div when the mouse is over it and change it back when the mouse leaves
+    let box = document.querySelector('#box');
+    box.addEventListener('mouseover', function() {
+        box.style.backgroundColor = 'rgb(124, 35, 124)';
+    })
+    box.addEventListener('mouseout', function() {
+        box.style.backgroundColor = 'rgb(35, 59, 124)';
+    })
+    
+    //Task 6: Create an input field and a paragraph. Update the paragraph text to match the input field value in real-time as the user types.
+    let inputField = document.querySelector('#input');
+
+    let liveText = document.querySelector('#liveText');
+
+    inputField.addEventListener('input', function() {
+        liveText.textContent = inputField.value;
+    });
+
+</script>
+</html>

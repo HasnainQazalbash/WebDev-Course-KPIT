@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box {
+            width: 300px;
+            height: 200px;
+            background-color: rgb(33, 156, 115);
+            margin: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <button id="clickbtn">Click to add to list</button>
+        <ul id="ul">
+            <li>item 1</li>
+            <li>item 2</li>
+            <li>item 3</li>
+        </ul>
+    </div>
+
+    <h2>API Data Table</h2>
+    <table id="apiTable">
+        <thead>
+            <tr>
+                <th>User ID</th>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Body</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Rows will be added here dynamically -->
+        </tbody>
+    </table>
+</body>
+<script>
+
+    let clickbtn = document.querySelector('#clickbtn');
+    let ul = document.querySelector('#ul')
+
+    clickbtn.addEventListener('click', function() {
+        let li = document.createElement('li');
+        li.textContent = `item ${ul.children.length + 1}`;
+        ul.appendChild(li);
+    })
+
+    ul.addEventListener('click', function(e) {
+        if(e.target.tagName === 'LI') {
+            e.target.remove();
+        }
+    })
+
+
+    let colors = ['red', 'blue', 'green', 'yellow', 'orange'];
+    console.log(colors);
+
+    let filteredColors = colors.filter(function(color){
+        return color.length > 4;
+    })
+    console.log(filteredColors);
+
+    let mappedColors = colors.map(function(color) {
+        return color.toUpperCase();
+    })
+
+    // Task 4: Fetch API and display in table
+    fetch('https://jsonplaceholder.typicode.com/posts')
+        .then(response => response.json())
+        .then(data => {
+            let tbody = document.querySelector('#apiTable tbody');
+
+            data.forEach(post => {
+                let tr = document.createElement('tr');
+
+                let tdUserId = document.createElement('td');
+                tdUserId.textContent = post.userId;
+                tr.appendChild(tdUserId);
+
+                let tdId = document.createElement('td');
+                tdId.textContent = post.id;
+                tr.appendChild(tdId);
+
+                let tdTitle = document.createElement('td');
+                tdTitle.textContent = post.title;
+                tr.appendChild(tdTitle);
+
+                let tdBody = document.createElement('td');
+                tdBody.textContent = post.body;
+                tr.appendChild(tdBody);
+
+                tbody.appendChild(tr);
+            });
+        })
+        .catch(error => console.error('Error fetching data:', error));
+</script>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .dark {
+            background-color: black;
+            color: white;
+        }
+
+        .active {
+            background-color: yellow;
+        }
+
+        #task1, #task2, #task3 {
+            width: 200px;
+            background-color: rgb(33, 156, 115);
+            margin: 40px;
+        }
+        #task5 {
+            width: 250px;
+            min-height: 100px;
+            background-color: rgb(100, 150, 200);
+            margin: 20px;
+            padding: 10px;
+        }
+
+        #task5 ul {
+            padding-left: 20px;
+        }
+
+        .delete {
+            margin-left: 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="task1">
+        <button id="addListbtn">Click to add to list</button>
+        <ul id="list1">
+            <li>item 1</li>
+            <li>item 2</li>
+            <li>item 3</li>
+        </ul>
+    </div>
+
+    <div id="task2">
+        <ul id="list2">
+            <li>item 1 <button class="delete">Delete</button></li>
+            <li>item 2 <button class="delete">Delete</button></li>
+            <li>item 3 <button class="delete">Delete</button></li>
+            <li>item 4 <button class="delete">Delete</button></li>
+            <li>item 5 <button class="delete">Delete</button></li>
+        </ul>
+    </div>
+
+    <button id="changeBGbtn">CLick to change BG</button>
+
+    <div id="task3">
+        <ul id="list3">
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+            <li>Item 4</li>
+            <li>Item 5</li>
+        </ul>
+    </div>
+
+    <div id="task5">
+        <h3>Task 5: Dynamic List</h3>
+        <button id="addItemBtn">Add Item</button>
+        <ul id="dynamicList"></ul>
+    </div>
+</body>
+<script>
+    //Task 1: Add items to list
+    let addListbtn = document.querySelector('#addListbtn');
+    let list1 = document.querySelector('#list1')
+
+    addListbtn.addEventListener('click', function() {
+        let li = document.createElement('li');
+        li.textContent = `item ${list1.children.length + 1}`;
+        list1.appendChild(li);
+    })
+
+    //Task 2: Delete items from list
+    let list2 = document.querySelector('#list2')
+    list2.addEventListener('click', function(e) {
+        if(e.target.classList.contains('delete')){
+            e.target.parentElement.remove();
+        }
+    })
+
+    //Task 3: Change background color
+    let changeBGbtn = document.querySelector('#changeBGbtn');
+    changeBGbtn.addEventListener('click', function() {
+        changeBGbtn.classList.add('Dark');
+        document.body.classList.toggle('dark');
+    })
+
+    //Task 4:
+    let list3 = document.querySelector('#list3');
+
+    list3.addEventListener('click', function(e) {
+
+        if (e.target.tagName === 'LI') {
+
+            // remove highlight from all items
+            let items = list3.children;
+
+            for (let i = 0; i < items.length; i++) {
+                items[i].classList.remove('active');
+            }
+
+            // highlight clicked item
+            e.target.classList.add('active');
+        }
+    });
+
+    // Task 5: Dynamic List with Delete Buttons and Event Delegation
+    let addItemBtn = document.querySelector('#addItemBtn');
+    let dynamicList = document.querySelector('#dynamicList');
+    let count = 1; // To track item numbers
+
+    // Add new item
+    addItemBtn.addEventListener('click', function() {
+        let li = document.createElement('li');
+        li.textContent = `Item ${count}`;
+
+        let deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.classList.add('delete');
+
+        li.appendChild(deleteBtn);
+        dynamicList.appendChild(li);
+
+        count++;
+    });
+
+    // Event delegation for delete buttons
+    dynamicList.addEventListener('click', function(e) {
+        if (e.target.classList.contains('delete')) {
+            e.target.parentElement.remove();
+        }
+    });
+
+    //Task 6: Array Methods Practice
+    const students = [
+        {name: "Ali", marks: 80},
+        {name: "Ahmed", marks: 40},
+        {name: "Sara", marks: 90}
+    ];
+
+    const passedStudents = students.filter(student => student.marks > 50);
+    console.log("Students with marks > 50:", passedStudents);
+
+    const totalMarks = students.reduce((acc, student) => acc + student.marks, 0);
+    console.log("Total marks:", totalMarks);
+
+    const studentNames = students.map(student => student.name);
+    console.log("Student names:", studentNames);
+
+</script>
+</html>
